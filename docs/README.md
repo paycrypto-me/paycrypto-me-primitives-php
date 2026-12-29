@@ -6,6 +6,7 @@ Directs human and agent readers to the single owning record for each decision, r
 
 - [GitLab recovery mirror](operations/gitlab-mirror.md) — synchronization policy, security settings, recovery, and local validation. Authorized activation, live runs, and independent ref comparison are recorded in [Issue #42](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/42).
 - [Release guide](GUIDE-RELEASE.md) — tag-based release validation, archive checks, and Packagist publishing.
+- [Supply-chain baseline evaluation (proposed)](evaluations/supply-chain-baseline/README.md) — [Issue #53](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/53) candidate evaluation, bounded trials, and staged adoption plan; non-canonical proposal, not active release policy pending maintainer decisions.
 
 ## Current structure
 
@@ -18,12 +19,14 @@ docs/
 │   ├── primitives/paycrypto-primitives-canonical-architecture-reference-v1.8.md
 │   └── public-architecture/paycrypto-public-architecture-canonical-v1.1.md
 ├── evaluations/
-│   └── ai-workflows/                # Complete non-canonical evaluations (Issue #49 / PR #51)
-│       ├── README.md                # Index and final verdicts
-│       ├── EXECUTION-PLAN.md        # 6-phase playbook and gates
-│       ├── issue-6-external-gate-spec.md
-│       ├── evo-feasibility-study.md
-│       └── issue-49-open-code-review.md
+│   ├── ai-workflows/                # Complete non-canonical evaluations (Issue #49 / PR #51)
+│   │   ├── README.md                # Index and final verdicts
+│   │   ├── EXECUTION-PLAN.md        # 6-phase playbook and gates
+│   │   ├── issue-6-external-gate-spec.md
+│   │   ├── evo-feasibility-study.md
+│   │   └── issue-49-open-code-review.md
+│   └── supply-chain-baseline/       # Non-canonical supply-chain baseline proposal (Issue #53)
+│       └── README.md                # Candidate evaluation and staged adoption plan
 ├── specifications/
 │   └── paycrypto-pip-specification-v1.0.md
 ├── protocols/
@@ -66,6 +69,7 @@ tools/
 | Provider/runtime selection & refresh | [M05 assessment](pips/PIP-0003/M05/README.md) · [Issue #50 refresh & joint decision](pips/PIP-0003/M05/issue-50-refresh/README.md) | **Agreed & merged (2026-12-28, [Issue #50](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/50) closed; [PR #85](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/85) at [`68de53c`](https://github.com/paycrypto-me/paycrypto-me-primitives-php/commit/68de53c1804329440c22d5d8478897fc83bacf66)):** `simplito/elliptic-php 1.0.13`, `tuupola/base58 2.2.0` (`PhpEncoder`), `bitwasp/bech32 0.0.1` (`cjpgdk` deferred), rolling `php: ^8.3`, matrix `8.3/8.4/8.5`; `paragonie/ecc 2.6.1` & `cardano-php/bech32 1.1.0` swap candidates. |
 | Visual explanations and fitness limits | [M05 visual index](pips/PIP-0003/M05/PHP-CONTRACTS.md#visual-counter-proofs-for-joint-review), [fitness evidence](pips/PIP-0003/M05/PHP-CONTRACTS.md#exploratory-reuse-fitness-challenges--outside-pip-0003-delivery), [fitness-lab visual guide](pips/PIP-0003/M05/fitness-lab/README.md), and [real-crypto & multi-chain evidence](pips/PIP-0003/M05/fitness-lab/REAL-CRYPTO-BENCHMARK-AND-RESILIENCE.md) (**Optimized Candidate A selected** via [PR #83](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/83) at [`e5b2838`](https://github.com/paycrypto-me/paycrypto-me-primitives-php/commit/e5b283819746048eca28dc7607b8e4ec7c73da69)) | Lifecycle, admission, policy flows, and compatible reuse. Symbolic and multi-chain fitness packs do not expand PIP-0003 production delivery beyond Bitcoin `p2pkh`/`p2sh-p2wpkh`/`p2wpkh` (`PIP00061`). |
 | AI-workflow evaluations (complete) | [Evaluation index](evaluations/ai-workflows/README.md), [OpenCodeReview report](evaluations/ai-workflows/issue-49-open-code-review.md), [`evo` study](evaluations/ai-workflows/evo-feasibility-study.md) | Non-canonical pre-adoption evaluations ([Issue #49](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/49)): OpenCodeReview `v1.14.11` (**reject** CI & Delegation; optional local Native supplement only); `evo-hq/evo v0.8.0` (**reject** for stateful engineering workflows). |
+| Supply-chain baseline proposal | [Supply-chain baseline evaluation](evaluations/supply-chain-baseline/README.md) | Non-canonical pre-adoption proposal ([Issue #53](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/53)): Baseline v0 candidates classified, bounded archive/SBOM/Scorecard trials recorded, and decisions/live provenance trial remain open. |
 
 Coordination anchors: [Issue #3](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/3) (PIP-0003), [Issue #41](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/41) (C1), [Issue #45](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/45) (C2), [Issue #48](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/48) (closed; C6 observability/boundary invariants via [PR #83](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/83) at `e5b2838`), [Issue #50](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/50) (closed; M05 provider refresh & joint provider/runtime selection via [PR #85](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/85) at `68de53c`, `glm-5.4` `APPROVE` at `824a9ba`), [Issue #52](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/52) (C3), [Issue #55](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/55) (C4), [Issue #58](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/58) (C5 / [PR #59](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/59) at `06282e1`), [Issue #61](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/61) (PIP00061), [Issue #66](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/66) (C6 / [PR #67](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/67) at `13cc593`), [Issue #69](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/69) (closed; M05 architectural fitness — Optimized Candidate A selected via [PR #83](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/83) at `e5b2838`), and [Issue #87](https://github.com/paycrypto-me/paycrypto-me-primitives-php/issues/87) (closed; M05 concrete public PHP API freeze via [PR #88](https://github.com/paycrypto-me/paycrypto-me-primitives-php/pull/88) at [`2eaf2ca`](https://github.com/paycrypto-me/paycrypto-me-primitives-php/commit/2eaf2caa020b03062c50571ddb9be95713c65c19), dual blind `APPROVE` at `5823a18` / `579701a`). Historical M01 drafts, [earlier plan review](pips/PIP-0003/M00/reviews/plan-first-capability-canonical-alignment.md), and [pre-M04 audit](pips/PIP-0003/reviews/pre-m04-audit-2026-10-17.md) retain bounded historical scopes rather than current implementation claims.
 
