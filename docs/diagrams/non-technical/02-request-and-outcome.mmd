@@ -1,0 +1,38 @@
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 300
+---
+flowchart LR
+    subgraph INPUTS["Four things you choose"]
+        direction TB
+        KEY["Public wallet key<br/>can prepare addresses<br/>cannot spend funds"]
+        POS["Chosen position<br/>for this order or invoice"]
+        NET["Network<br/>real or practice"]
+        FMT["Address format<br/>classic · wrapped · newer"]
+        KEY ~~~ POS ~~~ NET ~~~ FMT
+    end
+
+    PRIM["Each request stands alone<br/>checks that the four agree<br/>follows only the chosen position<br/>builds the address"]
+
+    RESULT["Complete address<br/>ready to show or share"]
+    FAIL["Clear refusal<br/>brief reason · no partial address"]
+    NEVER["Never needed<br/>recovery words · private keys<br/>signing payments · moving funds"]
+
+    INPUTS -->|request| PRIM
+    PRIM -->|success| RESULT
+    PRIM -.->|anything wrong| FAIL
+    PRIM -.->|never handles| NEVER
+
+    classDef input fill:#eef5ff,stroke:#3d6fb8,color:#14233b
+    classDef owned fill:#eaf2ff,stroke:#2456a6,color:#14233b,stroke-width:2px
+    classDef outcome fill:#eaf7ed,stroke:#28783b,color:#173b20
+    classDef failure fill:#fff0ee,stroke:#b33d32,color:#57231e
+    classDef never fill:#f4f4f4,stroke:#7a7a7a,color:#333333,stroke-dasharray: 5 4
+    class KEY,POS,NET,FMT input
+    class PRIM owned
+    class RESULT outcome
+    class FAIL failure
+    class NEVER never
